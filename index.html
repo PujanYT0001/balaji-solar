@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balaji Solar — Industrial & Commercial Solar Engineering & Telemetry Platform</title>
+  <meta name="description" content="Balaji Solar designs high-efficiency industrial rooftop solar PV installations, agricultural solar grids, and real-time yield telemetry systems across India.">
+  
+  <!-- Favicon / Fonts -->
+  <link rel="icon" type="image/jpeg" href="image/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Solar Background Glow -->
+  <div class="bg-solar-ambient"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="#" class="brand-logo" id="brandLogoLink">
+          <div class="logo-icon">
+            <img src="image/logo.jpeg" alt="Balaji Solar Logo">
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">BALAJI SOLAR</span>
+            <span class="brand-subtitle">SOLAR PV & THERMAL WATER HEATING</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active" id="navLinkSimulator">Solar Simulator</a></li>
+          <li><a href="#telemetry" class="nav-link" id="navLinkTelemetry">Live Telemetry</a></li>
+          <li><a href="#roi-calculator" class="nav-link" id="navLinkCalculator">ROI Calculator</a></li>
+          <li><a href="#specs" class="nav-link" id="navLinkSpecs">Tech Specs</a></li>
+        </ul>
+
+        <div style="display: flex; align-items: center; gap: 0.85rem;">
+          <!-- Theme Toggle Switcher -->
+          <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Green & White Theme Mode" aria-label="Toggle Theme">
+            <svg class="sun-icon hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Auth Action Button (Logged Out State) -->
+          <button class="btn btn-outline" id="navAuthBtn" style="padding: 0.55rem 1.15rem; font-size: 0.88rem; display: flex; align-items: center; gap: 0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            <span>Login / Sign Up</span>
+          </button>
+
+          <!-- User Profile Account Widget (Logged In State) -->
+          <div class="user-profile-wrapper hidden" id="userProfileWrapper">
+            <button class="user-profile-btn" id="userProfileBtn" aria-label="User Account Menu" aria-expanded="false">
+              <div class="avatar-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span class="status-indicator"></span>
+              </div>
+              <div class="user-info-text">
+                <span class="user-name">Pujan V.</span>
+                <span class="user-role">Lead Engineer</span>
+              </div>
+              <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- User Profile Dropdown Popover -->
+            <div class="user-profile-dropdown" id="userProfileDropdown">
+              <div class="dropdown-header">
+                <div class="avatar-large-wrapper" id="avatarUploadBtn" title="Click to change profile photo">
+                  <div class="avatar-large" id="avatarLarge">PV</div>
+                  <div class="avatar-upload-badge" aria-label="Upload photo">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                  </div>
+                </div>
+                <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
+                <div class="dropdown-user-details">
+                  <span class="dropdown-name">Pujan Vaghasia</span>
+                  <span class="dropdown-email">pujan@balajisolar.com</span>
+                  <span class="badge badge-emerald" style="margin-top: 4px; font-size: 0.65rem; padding: 2px 8px;">Active Engineer</span>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu-list">
+                <li>
+                  <a href="#telemetry" class="dropdown-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                      <line x1="8" y1="21" x2="16" y2="21"></line>
+                      <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                    <span>My Solar Plants (4 Active)</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#roi-calculator" class="dropdown-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    <span>Saved Calculations</span>
+                  </a>
+                </li>
+                <li>
+                  <button class="dropdown-item" id="changePhotoMenuItem" type="button" style="width: 100%; border: none; background: none; text-align: left; font-family: inherit; font-size: inherit; color: inherit; cursor: pointer;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <span>Upload / Change Photo</span>
+                  </button>
+                </li>
+              </ul>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-logout" id="logoutBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16 17 21 12 16 7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Sign Out</span>
+              </a>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="openAuditBtn">
+            <span>Request Audit</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Content -->
+  <main>
+    <!-- Hero Section with Solar Flux Ray-Tracing Engine -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Hero Copy -->
+          <div class="hero-content">
+            <div class="hero-badge-group">
+              <span class="badge badge-solar">
+                <span class="pulse-dot"></span>
+                Solar PV Arrays & Solar Water Heaters
+              </span>
+              <span class="badge badge-cyan">ETC & FPC Water Heating</span>
+              <span class="badge badge-emerald">MNRE & IEC Certified</span>
+            </div>
+            <h1 class="hero-title">
+              Harnessing Sun Kinetics with <span class="text-gradient-sun">Industrial & Domestic Precision.</span>
+            </h1>
+            <p class="hero-lead">
+              Balaji Solar engineers high-yield commercial solar PV power plants, high-efficiency solar water heating systems (ETC & FPC), microgrid telemetry networks, and industrial boiler pre-heating solutions across India.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="heroCalculateBtn">
+                <span>Calculate Rooftop ROI</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <line x1="8" y1="6" x2="16" y2="6"></line>
+                  <line x1="16" y1="14" x2="16" y2="18"></line>
+                  <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"></path>
+                </svg>
+              </button>
+              <a href="#telemetry" class="btn btn-outline" id="heroExploreTelemetryBtn">
+                <span>View Live Sites</span>
+              </a>
+            </div>
+            <div class="hero-stats-row">
+              <div class="hero-stat-card">
+                <span class="hero-stat-number text-gold">48+ MWp</span>
+                <span class="hero-stat-label">Total Installed Capacity</span>
+              </div>
+              <div class="hero-stat-card">
+                <span class="hero-stat-number text-cyan">99.4%</span>
+                <span class="hero-stat-label">System Uptime Index</span>
+              </div>
+              <div class="hero-stat-card">
+                <span class="hero-stat-number text-emerald">₹34.2 Cr</span>
+                <span class="hero-stat-label">Annual Client Grid Savings</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Signature Element: Solar Flux Dynamic Ray-Tracing Studio -->
+          <div class="flux-engine-card">
+            <div class="flux-engine-header">
+              <span class="flux-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--solar-amber)" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a7 7 0 1 0 10 10"></path>
+                </svg>
+                Solar Flux Ray-Tracing Engine v2.4
+              </span>
+              <span class="badge badge-emerald" id="fluxStatusBadge">Simulating Live Arc</span>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="canvas-wrapper">
+              <canvas id="solarCanvas"></canvas>
+
+              <!-- Live Overlay Indicators -->
+              <div class="canvas-overlay-readout">
+                <div class="readout-pill">
+                  <span class="lbl">Sun Elevation</span>
+                  <span class="val text-gold" id="readoutAngle">48.5°</span>
+                </div>
+                <div class="readout-pill">
+                  <span class="lbl">Array Power Output</span>
+                  <span class="val text-cyan" id="readoutPower">184.2 kW</span>
+                </div>
+                <div class="readout-pill">
+                  <span class="lbl">Efficiency</span>
+                  <span class="val text-emerald" id="readoutEfficiency">22.8%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls Grid -->
+            <div class="flux-controls-grid">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span>Time of Day (Sun Path)</span>
+                  <span class="text-mono text-gold" id="timeLabel">01:30 PM</span>
+                </div>
+                <input type="range" class="range-slider" id="timeSlider" min="6" max="18" step="0.1" value="13.5">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span>Panel Tilt Angle</span>
+                  <span class="text-mono text-cyan" id="tiltLabel">22°</span>
+                </div>
+                <input type="range" class="range-slider" id="tiltSlider" min="0" max="45" step="1" value="22">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Telemetry & Active Project Sites Section -->
+    <section class="telemetry-section" id="telemetry">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-cyan">Real-Time Grid Integration</span>
+          <h2 class="section-title">Commissioned Plant Telemetry Stream</h2>
+          <p class="section-desc">
+            Direct IoT sensor telemetry from Balaji Solar's active commercial rooftops and agricultural microgrids.
+          </p>
+        </div>
+
+        <div class="telemetry-grid">
+          <!-- Graph Visualizer Card -->
+          <div class="telemetry-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h3 id="activeProjectTitle" style="font-size: 1.25rem;">1.2 MW Textiles Rooftop — Surat</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 2px;">
+                  Bifacial TOPCon Array with String Inverter Telemetry
+                </p>
+              </div>
+              <span class="badge badge-emerald">Connected</span>
+            </div>
+
+            <div class="telemetry-chart-container">
+              <svg id="telemetryGraphSvg" viewBox="0 0 500 200" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="graphGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--solar-amber)" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="var(--solar-amber)" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <path id="graphArea" d="" fill="url(#graphGradient)" />
+                <path id="graphLine" d="" fill="none" stroke="var(--solar-amber)" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--steel-border);">
+              <div>
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block; text-transform: uppercase;">Peak Power</span>
+                <span class="text-mono text-gold" style="font-size: 1.1rem; font-weight: 700;" id="sitePeakPower">1,180 kW</span>
+              </div>
+              <div>
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block; text-transform: uppercase;">Daily Generation</span>
+                <span class="text-mono text-cyan" style="font-size: 1.1rem; font-weight: 700;" id="siteDailyYield">6,420 kWh</span>
+              </div>
+              <div>
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block; text-transform: uppercase;">Perf. Ratio</span>
+                <span class="text-mono text-emerald" style="font-size: 1.1rem; font-weight: 700;" id="sitePerfRatio">84.6%</span>
+              </div>
+              <div>
+                <span style="font-size: 0.7rem; color: var(--text-muted); display: block; text-transform: uppercase;">CO2 Avoided</span>
+                <span class="text-mono" style="font-size: 1.1rem; font-weight: 700;" id="siteCo2">5.2 Tons</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Sites Selector List -->
+          <div class="project-locations-list">
+            <div class="location-item active" data-site="surat">
+              <div class="location-info">
+                <h4>1.2 MW Industrial Textiles Grid</h4>
+                <p>Surat Industrial Zone, Gujarat</p>
+              </div>
+              <div class="location-metrics">
+                <span class="location-kw">1,200 kWp</span>
+                <span class="location-efficiency">PR: 84.6%</span>
+              </div>
+            </div>
+
+            <div class="location-item" data-site="rajkot">
+              <div class="location-info">
+                <h4>750 kW Metal Casting Foundry</h4>
+                <p>Rajkot GIDC Phase 3, Gujarat</p>
+              </div>
+              <div class="location-metrics">
+                <span class="location-kw">750 kWp</span>
+                <span class="location-efficiency">PR: 83.2%</span>
+              </div>
+            </div>
+
+            <div class="location-item" data-site="ahmedabad">
+              <div class="location-info">
+                <h4>500 kW Cold Storage Logistics</h4>
+                <p>Sanand Logistics Park, Ahmedabad</p>
+              </div>
+              <div class="location-metrics">
+                <span class="location-kw">500 kWp</span>
+                <span class="location-efficiency">PR: 85.1%</span>
+              </div>
+            </div>
+
+            <div class="location-item" data-site="mehsana">
+              <div class="location-info">
+                <h4>320 kW Solar Agriculture Pump Array</h4>
+                <p>Mehsana Agricultural Substation</p>
+              </div>
+              <div class="location-metrics">
+                <span class="location-kw">320 kWp</span>
+                <span class="location-efficiency">PR: 82.9%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solar ROI & System Sizing Calculator Section -->
+    <section class="calculator-section" id="roi-calculator">
+      <div class="container">
+        <div class="section-header center">
+          <span class="badge badge-solar">Engineering Sizing Calculator</span>
+          <h2 class="section-title">Custom Solar Capacity & Yield Estimator</h2>
+          <p class="section-desc">
+            Model your system capacity, estimated annual unit generation (kWh), payback period, and 25-year return on investment.
+          </p>
+        </div>
+
+        <div class="calculator-card">
+          <!-- Input Controls -->
+          <div class="calc-inputs">
+            <div class="input-field-wrapper">
+              <label class="field-label" for="systemTypeSelect">System Category</label>
+              <select class="select-custom" id="systemTypeSelect">
+                <option value="pv">⚡ Solar PV Electric Power Array (kWp / Units)</option>
+                <option value="thermal">♨️ Solar Water Heating System (LPD - Liters Per Day)</option>
+              </select>
+            </div>
+
+            <div class="input-field-wrapper" id="billFieldWrapper">
+              <div class="field-label">
+                <span id="billLabelText">Monthly Electricity Bill</span>
+                <span class="field-val-display" id="billValDisplay">₹ 1,50,000 / mo</span>
+              </div>
+              <input type="range" class="range-slider" id="billSlider" min="20000" max="1000000" step="10000" value="150000">
+            </div>
+
+            <div class="input-field-wrapper">
+              <div class="field-label">
+                <span>Available Rooftop Area (Sq. Ft.)</span>
+                <span class="field-val-display" id="areaValDisplay">12,500 sq ft</span>
+              </div>
+              <input type="range" class="range-slider" id="areaSlider" min="1000" max="100000" step="500" value="12500">
+            </div>
+
+            <div class="input-field-wrapper" id="tariffFieldWrapper">
+              <label class="field-label" for="tariffSelect">Applicable Grid Tariff / Fuel Source</label>
+              <select class="select-custom" id="tariffSelect">
+                <option value="8.5">Industrial Commercial Tariff (₹ 8.50 / kWh)</option>
+                <option value="7.2">HT Industrial HT-1 (₹ 7.20 / kWh)</option>
+                <option value="6.5">Agricultural & Agro Tariff (₹ 6.50 / kWh)</option>
+                <option value="9.5">Residential Commercial Mixed (₹ 9.50 / kWh)</option>
+              </select>
+            </div>
+
+            <div class="input-field-wrapper">
+              <label class="field-label" for="panelTypeSelect" id="techSelectLabel">Solar Technology</label>
+              <select class="select-custom" id="panelTypeSelect">
+                <option value="topcon">N-Type TOPCon Glass-Glass (22.8% Eff.)</option>
+                <option value="bifacial">Bifacial Monocrystalline PERC (21.5% Eff.)</option>
+                <option value="etc">Commercial ETC Glass Vacuum Tube Water Heater</option>
+                <option value="fpc">Pressurized FPC Copper Collector Solar Water Heater</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Calculated Results Output -->
+          <div class="calc-results-box">
+            <div>
+              <span class="badge badge-cyan" style="margin-bottom: 1rem;">Recommended Spec</span>
+              <div class="results-grid">
+                <div class="result-block">
+                  <div class="result-val text-gold" id="resCapacity">120 kWp</div>
+                  <div class="result-title">System Size</div>
+                </div>
+
+                <div class="result-block">
+                  <div class="result-val text-cyan" id="resGeneration">1,75,200</div>
+                  <div class="result-title">Est. Annual kWh</div>
+                </div>
+
+                <div class="result-block">
+                  <div class="result-val text-emerald" id="resPayback">3.2 Yrs</div>
+                  <div class="result-title">Payback Period</div>
+                </div>
+
+                <div class="result-block">
+                  <div class="result-val" id="resSavings">₹ 3.72 Cr</div>
+                  <div class="result-title">25-Yr Net Savings</div>
+                </div>
+              </div>
+
+              <!-- ROI Progress Bar -->
+              <div class="roi-chart-bar-container">
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.4rem;">
+                  <span style="color: var(--text-secondary);">25-Year Cumulative ROI Matrix</span>
+                  <span class="text-mono text-emerald" id="roiPercentDisplay">385% ROI</span>
+                </div>
+                <div class="roi-bar-bg">
+                  <div class="roi-bar-fill" id="roiBarFill" style="width: 78%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="calcAuditBtn" style="margin-top: 2rem; width: 100%;">
+              <span>Lock Specification & Get Detailed Proposal</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specs & Hardware Technology Matrix -->
+    <section class="specs-section" id="specs">
+      <div class="container">
+        <div class="section-header center">
+          <span class="badge badge-cyan">Engineering Quality Standards</span>
+          <h2 class="section-title">Photovoltaic Modules & Inverters</h2>
+          <p class="section-desc">
+            We partner with tier-1 manufacturers to deliver industrial-grade reliability, low degradation curves, and 25-year performance warranties.
+          </p>
+        </div>
+
+        <div class="tab-nav">
+          <button class="tab-btn active" data-tab="panels" id="tabPanelsBtn">Solar Modules</button>
+          <button class="tab-btn" data-tab="heaters" id="tabHeatersBtn">Solar Water Heaters</button>
+          <button class="tab-btn" data-tab="inverters" id="tabInvertersBtn">Grid Inverters</button>
+          <button class="tab-btn" data-tab="bess" id="tabBessBtn">BESS Storage</button>
+        </div>
+
+        <!-- Modules Grid -->
+        <div class="specs-grid" id="specsContainer">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Energy Audit Modal -->
+  <div class="modal-backdrop" id="auditModal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="closeAuditBtn">&times;</button>
+      
+      <span class="badge badge-solar">Technical Consultation</span>
+      <h3 style="font-size: 1.6rem; margin-top: 0.5rem;">Request Engineering Solar Audit</h3>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.3rem;">
+        Fill in your facility specs for a site survey and detailed engineering proposal.
+      </p>
+
+      <form class="audit-form" id="auditForm">
+        <div class="form-group">
+          <label class="field-label" for="auditName">Full Name / Plant Manager</label>
+          <input type="text" class="form-input" id="auditName" placeholder="e.g. Rajesh Patel" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="field-label" for="auditPhone">Contact Phone</label>
+            <input type="tel" class="form-input" id="auditPhone" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="auditCity">Location City</label>
+            <input type="text" class="form-input" id="auditCity" placeholder="e.g. Surat, Gujarat" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="auditType">System & Facility Type</label>
+          <select class="select-custom" id="auditType">
+            <option value="industrial_pv">Industrial PV Solar Power Plant</option>
+            <option value="water_heater_comm">Commercial Solar Water Heater System (Hotels, Hospitals, Textile)</option>
+            <option value="water_heater_res">Domestic Solar Water Heater (Home / Villa / Apartments)</option>
+            <option value="combined">Combined Solar PV + Solar Water Heating System</option>
+            <option value="boiler_preheat">Industrial Boiler Solar Pre-Heating System</option>
+            <option value="agricultural">Agricultural Solar Pump Array</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
+          <span>Submit Engineering Audit Request</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login / Sign Up Authentication Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-container" style="max-width: 480px;">
+      <button class="modal-close-btn" id="closeAuthBtn">&times;</button>
+      
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <span class="badge badge-solar">Portal Access</span>
+        <h3 style="font-size: 1.6rem; margin-top: 0.5rem;" id="authModalTitle">Engineer & Client Portal</h3>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+          Sign in or create an account to access live plant telemetry and saved yield models.
+        </p>
+      </div>
+
+      <!-- Auth Tab Switcher -->
+      <div class="tab-nav" style="margin-bottom: 1.5rem; justify-content: center; display: flex; gap: 0.5rem;">
+        <button class="tab-btn active" id="authTabLogin" type="button" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">Sign In</button>
+        <button class="tab-btn" id="authTabRegister" type="button" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">Create Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form class="audit-form" id="loginForm">
+        <div class="form-group">
+          <label class="field-label" for="loginEmail">Email Address</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="pujan@balajisolar.com" value="pujan@balajisolar.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="loginPassword">Password</label>
+          <div class="pw-wrapper">
+            <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" value="password123" required>
+            <button type="button" class="pw-toggle-btn" aria-label="Toggle password visibility" data-target="loginPassword">
+              <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="eye-off-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top: 0.75rem; width: 100%;">
+          <span>Sign In to Telemetry Portal</span>
+        </button>
+      </form>
+
+      <!-- Create Account Form (Hidden by Default) -->
+      <form class="audit-form hidden" id="registerForm">
+        <div class="form-group">
+          <label class="field-label" for="regUsername">Username</label>
+          <input type="text" class="form-input" id="regUsername" placeholder="e.g. pujan_v" autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="regName">Full Name</label>
+          <input type="text" class="form-input" id="regName" placeholder="e.g. Pujan Vaghasia" required>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="regEmail">Email Address</label>
+          <input type="email" class="form-input" id="regEmail" placeholder="name@company.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="regRole">Role / Facility Title</label>
+          <select class="select-custom" id="regRole">
+            <option value="Lead Engineer">Lead Engineer</option>
+            <option value="Plant Manager">Plant Manager</option>
+            <option value="Solar Operator">Solar Operator</option>
+            <option value="Industrial Executive">Industrial Executive</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="regPhoto">Profile Photo (Optional)</label>
+          <input type="file" class="form-input" id="regPhoto" accept="image/*" style="padding: 0.35rem 0.65rem; font-size: 0.8rem;">
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="regPassword">Password</label>
+          <div class="pw-wrapper">
+            <input type="password" class="form-input" id="regPassword" placeholder="Create strong password" required>
+            <button type="button" class="pw-toggle-btn" aria-label="Toggle password visibility" data-target="regPassword">
+              <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="eye-off-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top: 0.75rem; width: 100%;">
+          <span>Create Account & View Profile</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 1.25rem;">
+            <div class="logo-icon">
+              <img src="image/logo.jpeg" alt="Balaji Solar Logo">
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">BALAJI SOLAR</span>
+              <span class="brand-subtitle">INDUSTRIAL ENERGY LABS</span>
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; max-width: 320px;">
+            Leading engineering contractor for high-efficiency photovoltaic systems, rooftop power plants, and telemetry monitoring solutions across India.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Solutions</h5>
+          <ul class="footer-links">
+            <li><a href="#hero">Industrial Rooftops</a></li>
+            <li><a href="#roi-calculator">Agricultural Solar Pumps</a></li>
+            <li><a href="#telemetry">Microgrid Telemetry</a></li>
+            <li><a href="#specs">Battery Storage (BESS)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Engineering</h5>
+          <ul class="footer-links">
+            <li><a href="#specs">N-Type TOPCon Panels</a></li>
+            <li><a href="#specs">Bifacial Solar Glass</a></li>
+            <li><a href="#specs">String Inverters</a></li>
+            <li><a href="#specs">Net-Metering Specs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Certifications</h5>
+          <ul class="footer-links">
+            <li><a href="#">MNRE Approved Channel Partner</a></li>
+            <li><a href="#">IEC 61215 / IEC 61730</a></li>
+            <li><a href="#">ISO 9001:2015 Quality Spec</a></li>
+            <li><a href="#">CE Mark Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Balaji Solar Energy Pvt. Ltd. All rights reserved.</span>
+        <span>Built with Precision Design System</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
